@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="A first-person cyberpunk roguelite in Seoul, 2091. Clear five rooftops, choose upgrades and defeat the Archon. Play with a keyboard and mouse.">
+<link rel="icon" href="volt.png">
+<title>Ghost Volt — Seoul 2091</title>
+<style>
+*{box-sizing:border-box}html,body,canvas,#loading{margin:0;width:100%;height:100%;overflow:hidden;background:#080b14}
+body{color:#f1f5fa;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+canvas{display:block;outline:0}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:2;background:radial-gradient(ellipse at 72% 70%,#25112f,transparent 57%),radial-gradient(ellipse at 13% 13%,#0d2532,transparent 60%),#080b14}
+#loading[hidden]{display:none}
+#loading:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#03040b24 3px 4px)}
+main{position:relative;width:min(84vw,430px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+header{color:#66f8ec}header:before{content:"";width:31px;height:16px;transform:skewX(-21deg);background:repeating-linear-gradient(90deg,#e5ff32 0 6px,transparent 6px 11px);margin:0 auto 0 3px}
+h1{font:italic 1000 clamp(40px,10vw,72px)/.95 "Arial Black",Arial,sans-serif;letter-spacing:-.074em;margin:22px 0 36px;text-transform:uppercase}
+strong{color:#e5ff32;font-weight:inherit}
+.track{height:5px;background:#273144;margin-bottom:14px}
+#bar{height:100%;width:0;background:#e5ff32;transition:width .18s}
+#note{color:#bbcada;font-size:14px;margin-top:30px}
+a{display:inline-block;color:#e5ff32;margin-top:12px}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Ghost Volt. Use Enter to begin, WASD to move, the mouse to look and fire, and P to pause."></canvas>
+<section id="loading" role="status">
+<main>
+<header>Seoul &nbsp; / &nbsp; 2091</header>
+<h1>Ghost <strong>Volt</strong></h1>
+<div class="track"><div id="bar"></div></div>
+<footer><span id="status">Loading game</span><span id="pct">0%</span></footer>
+<p id="note">Use a keyboard and mouse. Press P to pause and release the pointer.</p>
+<a href="./" id="retry" hidden style="display:none">Reload game</a>
+</main>
+</section>
+<script>
+const canvas = document.getElementById("unity-canvas");
+const overlay = document.getElementById("loading");
+const statusText = document.getElementById("status");
+const bar = document.getElementById("bar");
+const pct = document.getElementById("pct");
+function reportError(message) {
+  console.error(message);
+  overlay.hidden = false;
+  statusText.textContent = "Couldn’t start Ghost Volt";
+  document.getElementById("note").textContent = "Open this page in a desktop browser with WebGL 2 and hardware acceleration enabled, then reload.";
+  pct.textContent = "";
+  const link = document.getElementById("retry");
+  link.hidden = false;
+  link.style.display = "inline-block";
+}
+const loader = document.createElement("script");
+loader.src = "Build/volt-0919d82a5390de.loader.js";
+loader.onerror = () => reportError("Game loader could not be downloaded");
+loader.onload = () => {
+  createUnityInstance(canvas,{
+    dataUrl:"Build/volt-0919d82a5390de.data",
+    frameworkUrl:"Build/volt-0919d82a5390de.framework.js",
+    codeUrl:"Build/volt-0919d82a5390de.wasm",
+    companyName:"Skyline Signal",productName:"Ghost Volt",productVersion:"1.0",
+    autoSyncPersistentDataPath:true,
+    devicePixelRatio:Math.min(window.devicePixelRatio || 1,1,Math.sqrt(1800000/(innerWidth*innerHeight))),
+    streamingAssetsUrl:"StreamingAssets",
+    showBanner:(message,kind)=>kind==="error"?reportError(message):console.warn(message)
+  },fraction=>{
+    const label = Math.round(100*fraction)+"%";
+    bar.style.width = label;
+    pct.textContent = label;
+    if(fraction>=.9) statusText.textContent = "Starting game";
+  }).then(()=>{
+    overlay.hidden = true;
+    canvas.focus({preventScroll:true});
+    document.body.dataset.ready = "true";
+  }).catch(reportError);
+};
+document.body.appendChild(loader);
+canvas.addEventListener("contextmenu",event=>event.preventDefault());
+</script>
+</body>
+</html>
