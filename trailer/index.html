@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>Ghost Volt — Official Gameplay Trailer &amp; Playable Demo</title>
+  <meta name="description" content="Seoul, 2091. Fight your way up 21 floors of Solvane Plaza in Ghost Volt, a cyberpunk FPS roguelite. Watch the gameplay trailer and play the browser demo.">
+  <link rel="canonical" href="https://colahkiin.github.io/GhostVolt/trailer/">
+  <meta property="og:title" content="Ghost Volt — Gameplay Trailer">
+  <meta property="og:description" content="21 floors. One life. Watch the trailer and play the cyberpunk FPS roguelite in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://colahkiin.github.io/GhostVolt/trailer/">
+  <meta property="og:image" content="https://colahkiin.github.io/GhostVolt/trailer/cover.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Ghost Volt title art with the pilot outside Solvane Plaza at night.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../volt.png">
+  <link rel="preload" href="VoltMono.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="signal" viewBox="0 0 62 44">
+      <path fill="currentColor" d="M12 3H57L49 11H21L18 15H8ZM5 21H14L10 26H1ZM29 14H42L37 20H56L38 41H5L12 33H33L38 27H18ZM50 14H61L57 18H46Z"/>
+    </symbol>
+    <symbol id="upRight" viewBox="0 0 24 24">
+      <path d="M4 20 19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="cross" viewBox="0 0 24 24">
+      <path d="M3 3 21 21M3 21 21 3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+  <header>
+    <a class="studio" href="#trailer" aria-label="Skyline Signal, back to top">
+      <svg aria-hidden="true"><use href="#signal"/></svg>
+      <span>Skyline <b>Signal</b></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="ghost-volt.mp4" data-watch>Trailer</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="demo" href="../">Play demo <svg aria-hidden="true"><use href="#upRight"/></svg></a>
+    <button type="button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+  </header>
+  <main>
+    <section class="hero" id="trailer" aria-label="Official gameplay trailer">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1), (max-width: 650px) and (orientation: portrait)" srcset="garage.webp">
+        <img src="plaza.webp" fetchpriority="high" width="1672" height="941" alt="">
+      </picture>
+      <div class="hero-content">
+        <h1><img src="ghost-volt.svg" alt="Ghost Volt" width="1010" height="504"></h1>
+        <p class="genre"><span class="slashes" aria-hidden="true"></span>Cyberpunk FPS Roguelite</p>
+        <a class="watch" data-watch href="ghost-volt.mp4" aria-label="Watch the gameplay trailer, 48 seconds">
+          <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="currentColor" d="M2 0 20 11 2 22Z"/></svg>
+          Watch trailer <span>00:48</span>
+        </a>
+      </div>
+      <div class="hero-base">
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/><path d="M0 12H7M17 12H24M12 0V7M12 17V24"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Seoul, 2091</span><i></i><span>Solvane Plaza</span>
+        </div>
+        <a class="scroll" href="#screenshots" aria-label="Scroll to screenshots">
+          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m2 2 10 7 10-7" opacity=".5"/><path d="m2 10 10 7 10-7"/>
+          </svg>
+        </a>
+        <button type="button" id="music" aria-label="Play Rain Index, the Ghost Volt menu theme" aria-pressed="false" title="Rain Index — Menu theme">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="music-state">Music off</span>
+        </button>
+        <audio preload="none" loop src="rain-index.m4a"></audio>
+      </div>
+    </section>
+    <section id="screenshots" aria-labelledby="screens-title">
+      <h2 id="screens-title"><span class="slashes" aria-hidden="true"></span>Screenshots</h2>
+      <div class="gallery">
+        <a href="parking.webp">
+          <img loading="lazy" width="800" height="450" src="parking-sm.webp" alt="A red-lit security drone flies between the parked cars.">
+          <span><b>P4</b>Resident parking</span>
+        </a>
+        <a href="storage.webp">
+          <img loading="lazy" width="800" height="450" src="storage-sm.webp" alt="A yellow freight robot charges down a refrigerated aisle.">
+          <span><b>02F</b>Cold storage</span>
+        </a>
+        <a href="lobby.webp">
+          <img loading="lazy" width="800" height="450" src="lobby-sm.webp" alt="An infantry android guards the atrium beneath a pink tree.">
+          <span><b>04F</b>Grand lobby</span>
+        </a>
+        <a href="trading.webp">
+          <img loading="lazy" width="800" height="450" src="trading-sm.webp" alt="A firefight among desks and ticker displays.">
+          <span><b>09F</b>Trading floor</span>
+        </a>
+        <a href="suite.webp">
+          <img loading="lazy" width="800" height="450" src="suite-sm.webp" alt="Gold ceiling lights illuminate a fight in the private lounge.">
+          <span><b>11F</b>Private lounge</span>
+        </a>
+        <a href="roof.webp">
+          <img loading="lazy" width="800" height="450" src="roof-sm.webp" alt="The Archon hovers over the rooftop helipad, silhouetted against Seoul's neon skyline.">
+          <span><b>RF</b>Helipad</span>
+        </a>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <img src="skyline.webp" alt="The pilot overlooking Seoul at sunset." loading="lazy" width="941" height="1672">
+      <div class="brief">
+        <p class="genre"><span class="slashes" aria-hidden="true"></span>About the game</p>
+        <h2 id="about-title">21 floors.<br><em>One life.</em></h2>
+        <p>You’re in the basement of Solvane Plaza. The Archon is waiting on the roof.</p>
+        <p>Dash past security drones, dodge charging freight robots and fight through the private army upstairs. Each time you clear a floor, pick one of three perks before you take the lift.</p>
+        <a href="../" class="demo">Play demo <svg aria-hidden="true"><use href="#upRight"/></svg></a>
+        <small>Desktop browser with WebGL 2, keyboard and mouse</small>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© Skyline Signal</span>
+    <a href="#trailer">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="cinema" aria-labelledby="cinema-title">
+    <div class="bar">
+      <h2 id="cinema-title">Gameplay trailer</h2>
+      <button type="button" class="close" aria-label="Close trailer"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="pilot.webp" aria-label="Ghost Volt official gameplay trailer">
+      <source src="ghost-volt.mp4" type="video/mp4">
+      <track label="English" kind="captions" srclang="en" src="captions.vtt">
+    </video>
+    <div class="bar bottom">
+      <span>Ghost Volt &nbsp; / &nbsp; 00:48</span>
+      <a href="ghost-volt.mp4" download="GhostVolt-Trailer.mp4">Download MP4</a>
+    </div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Screenshot viewer">
+    <div class="bar">
+      <h2 aria-live="polite"></h2>
+      <button type="button" class="close" aria-label="Close image"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <img alt="" width="1920" height="1080">
+    <div class="bar bottom">
+      <button type="button" id="prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="count"></span>
+      <button type="button" id="next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

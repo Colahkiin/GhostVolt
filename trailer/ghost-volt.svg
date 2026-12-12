@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1010 504" role="img" aria-label="Ghost Volt">
+  <!-- Same letter shapes, slant and split scan lines as the in-game title. -->
+  <defs>
+    <path id="o" fill-rule="evenodd" d="M15 0H85L100 15V85L85 100H15L0 85V15ZM26.5 22V78H73.5V22Z"/>
+    <path id="t" d="M0 0H100V22.5H64V100H36V22.5H0Z"/>
+    <g id="lockup" transform="matrix(1 0 -.18 1 104 0)">
+      <g fill="#f3f8fa" transform="scale(1.696 2.24)">
+        <path d="M15 0H85L100 15V26.5H73.5V22H26.5V78H73.5V61.6H44V43H100V85L85 100H15L0 85V15Z"/>
+        <path transform="translate(107.3)" d="M0 0H26.7V39H73.3V0H100V100H73.3V61.7H26.7V100H0Z"/>
+        <use xlink:href="#o" x="214.6"/>
+        <path transform="translate(321.9)" d="M15 0H85L100 15V21H26.3V39H100V85L85 100H15L0 85V79H73.7V61H0V15Z"/>
+        <use xlink:href="#t" x="429.2"/>
+      </g>
+      <g fill="#ff5089" transform="translate(0 244) scale(2.125 2.57)">
+        <path d="M0 0H29.8L50 69.2L70.2 0H100L70.5 100H29.5Z"/>
+        <use xlink:href="#o" x="107.3"/>
+        <path transform="translate(214.6)" d="M0 0H25.7V79.3H100V100H0Z"/>
+        <use xlink:href="#t" x="321.9"/>
+      </g>
+    </g>
+    <clipPath id="main"><path d="M0 0H1010V114H0ZM0 119H1010V126H0ZM0 139H1010V421H0ZM0 430H1010V504H0Z"/></clipPath>
+    <clipPath id="slice1"><path d="M0 114H1010V119H0Z"/></clipPath>
+    <clipPath id="slice2"><path d="M0 126H1010V137H0Z"/></clipPath>
+    <clipPath id="slice3"><path d="M0 422H1010V425H0ZM0 426H1010V430H0Z"/></clipPath>
+  </defs>
+  <use xlink:href="#lockup" clip-path="url(#main)"/>
+  <use xlink:href="#lockup" clip-path="url(#slice1)" x="14"/>
+  <use xlink:href="#lockup" clip-path="url(#slice2)" x="-28"/>
+  <use xlink:href="#lockup" clip-path="url(#slice3)" x="21"/>
+</svg>
