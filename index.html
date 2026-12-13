@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
-<meta name="description" content="A first-person cyberpunk roguelite in Seoul, 2091. Climb 21 floors of Solvane Plaza and face the Archon on the roof. Play with a keyboard and mouse.">
+<meta name="description" content="A first-person cyberpunk roguelite in Seoul, 2091. Climb 21 floors of Solvane Plaza and confront the Archon on the roof. Play with a keyboard and mouse.">
 <link rel="icon" href="volt.png">
-<title>Ghost Volt — 0.3.4-alpha</title>
+<title>Ghost Volt — Afterlight 0.5.0-alpha</title>
+<link rel="canonical" href="https://colahkiin.github.io/GhostVolt/">
+<meta property="og:image" content="https://colahkiin.github.io/GhostVolt/trailer/cover.jpg?v=050">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}html,body,canvas,#loading{margin:0;width:100%;height:100%;overflow:hidden;background:#080b14}
 body{color:#f1f5fa;font:16px/1.45 "Segoe UI",Arial,sans-serif}
@@ -54,14 +57,14 @@ function reportError(message) {
   link.style.display = "inline-block";
 }
 const loader = document.createElement("script");
-loader.src = "Build/volt-34d132236bd7cf.loader.js";
+loader.src = "Build/volt-08d138130ee8ac.loader.js";
 loader.onerror = () => reportError("Game loader could not be downloaded");
 loader.onload = () => {
   createUnityInstance(canvas,{
-    dataUrl:"Build/volt-34d132236bd7cf.data",
-    frameworkUrl:"Build/volt-34d132236bd7cf.framework.js",
-    codeUrl:"Build/volt-34d132236bd7cf.wasm",
-    companyName:"Skyline Signal",productName:"Ghost Volt",productVersion:"0.3.4-alpha",
+    dataUrl:"Build/volt-08d138130ee8ac.data",
+    frameworkUrl:"Build/volt-08d138130ee8ac.framework.js",
+    codeUrl:"Build/volt-08d138130ee8ac.wasm",
+    companyName:"Skyline Signal",productName:"Ghost Volt",productVersion:"0.5.0-alpha",
     autoSyncPersistentDataPath:true,
     devicePixelRatio:Math.min(window.devicePixelRatio || 1,1,Math.sqrt(1800000/(innerWidth*innerHeight))),
     streamingAssetsUrl:"StreamingAssets",

@@ -66,11 +66,35 @@ window.addEventListener('pageshow', syncTheme);
 function standardClick(event) {
   return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
+const source = video.querySelector('source');
+const track = video.querySelector('track');
+const download = $('#cinema [download]');
+const trailer = {
+  title: $('#cinema-title').textContent, time: $('#cinema .bottom span').textContent,
+  poster: video.poster, captions: track.src, file: download.download
+};
+const security = {
+  title: 'Meet the enemies', time: 'Security / 00:22',
+  poster: 'charging.webp?v=050', captions: 'security.vtt?v=050', file: 'GhostVolt-Meet-the-Enemies.mp4'
+};
+function selectFilm(link) {
+  if (source.src === link.href) return;
+  const film = link.dataset.watch === 'security' ? security : trailer;
+  $('#cinema-title').textContent = film.title;
+  $('#cinema .bottom span').textContent = film.time;
+  video.setAttribute('aria-label', 'Ghost Volt ' + film.title);
+  download.href = source.src = link.href;
+  download.download = film.file;
+  video.poster = film.poster;
+  track.src = film.captions;
+  video.load();
+}
 document.querySelectorAll('[data-watch]').forEach(link => {
   link.addEventListener('click', event => {
     if (!standardClick(event) || !cinema.showModal) return;
     event.preventDefault();
     if (nav.classList.contains('open')) menu.focus();
+    selectFilm(link);
     cinema.showModal();
     syncTheme();
     video.play().catch(() => {
