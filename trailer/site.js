@@ -13,12 +13,14 @@ const split = compare.querySelector('input');
 const scenes = document.querySelectorAll('.scenes button');
 const caption = $('#scene-caption');
 function reveal() {
+  if (!compare.clientWidth) return;
   const pct = split.valueAsNumber;
   compare.style.setProperty('--split', pct + '%');
   compare.querySelector('.old').style.opacity = pct < 3 + 8500 / compare.clientWidth ? 0 : 1;
   compare.querySelector('.new').style.opacity = pct > 97 - 8500 / compare.clientWidth ? 0 : 1;
-  split.setAttribute('aria-valuetext', pct + '% previous build, ' + (100 - pct) + '% current build');
+  split.setAttribute('aria-valuetext', pct + '% version 0.5.0, ' + (100 - pct) + '% version 0.5.1');
 }
+$('.history').addEventListener('toggle', reveal);
 split.addEventListener('input', reveal);
 window.addEventListener('resize', reveal);
 reveal();
@@ -114,13 +116,19 @@ const trailer = {
   title: $('#cinema-title').textContent, time: $('#cinema .bottom span').textContent,
   poster: video.poster, captions: track.src, file: download.download
 };
-const security = {
-  title: 'Meet the enemies', time: 'Security / 00:22',
-  poster: 'charging.webp?v=051', captions: 'security.vtt?v=051', file: 'GhostVolt-Meet-the-Enemies.mp4'
+const films = {
+  security: { title: 'Meet the enemies', time: 'Security / 00:22', poster: 'charging.webp?v=056',
+    captions: 'security.vtt?v=056', file: 'GhostVolt-Meet-the-Enemies.mp4' },
+  arrival: { title: 'The arrival', time: 'Afterlight / 00:10', poster: 'arrival.webp?v=056',
+    captions: 'arrival.vtt?v=056', file: 'GhostVolt-Arrival.mp4' },
+  pursuit: { title: 'In pursuit', time: 'Afterlight / 00:07', poster: 'ripper.webp?v=056',
+    captions: 'pursuit.vtt?v=056', file: 'GhostVolt-Pursuit.mp4' },
+  gesture: { title: 'First person', time: 'Afterlight / 00:02', poster: 'gesture.webp?v=056',
+    captions: 'gesture.vtt?v=056', file: 'GhostVolt-First-Person.mp4' }
 };
 function selectFilm(link) {
   if (source.src === link.href) return;
-  const film = link.dataset.watch === 'security' ? security : trailer;
+  const film = films[link.dataset.watch] || trailer;
   $('#cinema-title').textContent = film.title;
   $('#cinema .bottom span').textContent = film.time;
   video.setAttribute('aria-label', 'Ghost Volt ' + film.title);
