@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
-<meta name="description" content="A first-person cyberpunk roguelite in Seoul, 2091. Climb 21 floors of Solvane Plaza and confront the Archon on the roof. Play with a keyboard and mouse.">
-<meta property="og:title" content="Play Ghost Volt — Afterlight 0.5.6">
-<meta property="og:description" content="Take on 21 floors of Solvane Plaza in the latest desktop browser demo.">
+<meta name="description" content="Climb 21 floors of Solvane Plaza in a first-person cyberpunk roguelite. Play with touch controls in landscape or use a keyboard and mouse.">
+<meta property="og:title" content="Play Ghost Volt — Afterlight 0.5.7">
+<meta property="og:description" content="Take on 21 floors of Solvane Plaza with landscape touch controls or desktop keyboard and mouse.">
 <link rel="icon" href="volt.png">
-<title>Ghost Volt — Afterlight 0.5.6-alpha</title>
+<title>Ghost Volt — Afterlight 0.5.7-alpha</title>
+<link rel="stylesheet" href="touch.css?v=0.5.7-alpha">
 <link rel="canonical" href="https://colahkiin.github.io/GhostVolt/">
 <meta property="og:image" content="https://colahkiin.github.io/GhostVolt/trailer/cover.jpg?v=056">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +40,11 @@ a{display:inline-block;color:#ff5388;margin-top:12px}
 <div class="track"><div id="bar"></div></div>
 <footer><span id="status">Loading game</span><span id="pct">0%</span></footer>
 <p id="note">Use a keyboard and mouse. Press P to pause and release the pointer.</p>
-<a href="trailer/#afterlight">What’s new in 0.5.6</a>
+<a href="trailer/#afterlight">What’s new in 0.5.7</a>
 <a href="./" id="retry" hidden style="display:none">Reload game</a>
 </main>
 </section>
+<script src="touch.js?v=0.5.7-alpha"></script>
 <script>
 const canvas = document.getElementById("unity-canvas");
 const overlay = document.getElementById("loading");
@@ -53,23 +55,23 @@ function reportError(message) {
   console.error(message);
   overlay.hidden = false;
   statusText.textContent = "Couldn’t start Ghost Volt";
-  document.getElementById("note").textContent = "Open this page in a desktop browser with WebGL 2 and hardware acceleration enabled, then reload.";
+  document.getElementById("note").textContent = "Use a browser with WebGL 2 and hardware acceleration enabled, then reload.";
   pct.textContent = "";
   const link = document.getElementById("retry");
   link.hidden = false;
   link.style.display = "inline-block";
 }
 const loader = document.createElement("script");
-loader.src = "Build/volt-70cb2c9c987231.loader.js";
+loader.src = "Build/volt-350a7fba1f373f.loader.js";
 loader.onerror = () => reportError("Game loader could not be downloaded");
 loader.onload = () => {
   createUnityInstance(canvas,{
-    dataUrl:"Build/volt-70cb2c9c987231.data",
-    frameworkUrl:"Build/volt-70cb2c9c987231.framework.js",
-    codeUrl:"Build/volt-70cb2c9c987231.wasm",
-    companyName:"Skyline Signal",productName:"Ghost Volt",productVersion:"0.5.6-alpha",
+    dataUrl:"Build/volt-350a7fba1f373f.data",
+    frameworkUrl:"Build/volt-350a7fba1f373f.framework.js",
+    codeUrl:"Build/volt-350a7fba1f373f.wasm",
+    companyName:"Skyline Signal",productName:"Ghost Volt",productVersion:"0.5.7-alpha",
     autoSyncPersistentDataPath:true,
-    devicePixelRatio:Math.min(window.devicePixelRatio || 1,1,Math.sqrt(1800000/(innerWidth*innerHeight))),
+    devicePixelRatio:window.ghostVoltTouch ? Math.min(devicePixelRatio||1,1.6,Math.sqrt(800000/(innerWidth*innerHeight))) : Math.min(devicePixelRatio||1,1,Math.sqrt(1800000/(innerWidth*innerHeight))),
     streamingAssetsUrl:"StreamingAssets",
     showBanner:(message,kind)=>kind==="error"?reportError(message):console.warn(message)
   },fraction=>{

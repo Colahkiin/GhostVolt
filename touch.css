@@ -1,0 +1,105 @@
+.mobile,.mobile body {
+  touch-action:none; overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
+  --safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --safe-y:env(safe-area-inset-top,0px);
+  --foot:env(safe-area-inset-bottom,0px);
+  --cyan:#66fff0; --pink:#ff598c;
+}
+.mobile #unity-canvas,#touch-pad {
+  position:absolute; left:var(--safe-x); top:var(--safe-y);
+  width:calc(100% - 2 * var(--safe-x)); height:calc(100% - var(--safe-y) - var(--foot));
+}
+.mobile #loading main { max-width:74vw }
+.mobile #loading h1 { font-size:clamp(34px,13vh,66px); margin:10px 0 20px }
+.mobile #note { margin-top:13px }
+#rotate { display:none }
+@media (orientation:portrait) {
+  #rotate {
+    position:fixed; inset:0; display:grid; place-items:center; text-align:center; z-index:5;
+    background:radial-gradient(ellipse at 80% 8%,#371632,transparent 58%),radial-gradient(ellipse at 0 90%,#0b343d,transparent 57%),#080b14;
+  }
+  #rotate div { width:min(82vw,380px) }
+  #rotate header { width:max-content; margin:0 auto 30px }
+  #rotate h2 { font:italic 900 clamp(22px,6vw,32px)/1 Arial,sans-serif; letter-spacing:-.04em; text-transform:uppercase }
+  #rotate p { color:#c5d1e2; margin:10px auto 24px; max-width:270px; font-size:15px }
+  #rotate button { color:#080b14; background:var(--cyan); font:800 14px/1 Arial,sans-serif; padding:17px 25px; text-transform:uppercase; border:0; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px) }
+}
+#touch-pad {
+  --u:clamp(45px,min(14vh,7.2vw),76px); --g:calc(var(--u)*1.18);
+  --edge:clamp(10px,2.5vh,28px);
+  z-index:1; overflow:hidden; touch-action:none; font-family:Arial,sans-serif;
+}
+#touch-pad button,#move-stick,#touch-tip { position:absolute; display:none }
+#touch-pad button {
+  touch-action:none; padding:0; outline-offset:2px; place-items:center; align-content:center; gap:.14em;
+  text-transform:uppercase; color:#f1fbff; background:#05132399; border:1.5px solid #cbf4fc99;
+  box-shadow:0 2px 6px #0005,inset 0 0 0 3px #0c213449;
+  font:800 clamp(9px,calc(var(--u)*.18),13px)/1 Arial,sans-serif; letter-spacing:.01em;
+}
+#touch-pad button.round { width:var(--u); height:var(--u); border-radius:50% }
+#touch-pad button svg {
+  width:46%; height:auto; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.2;
+}
+#touch-pad button[hidden] { display:none!important }
+#touch-pad:is([data-mode="play"],[data-mode="range"]) .round:not(#pad-screen),
+#touch-pad[data-mode="lift"] :is(#pad-swap,#pad-jump,#pad-dash,#pad-slide,#pad-pause),
+#touch-pad[data-mode="range"] #pad-model,
+#touch-pad[data-mode="viewer"] :is(.pill:not(#pad-skip),#pad-pause),
+#touch-pad[data-mode="film"] #pad-skip,
+#touch-pad[data-mode="ready"] #pad-pause,
+#touch-pad[data-mode="menu"].can-expand #pad-screen { display:grid }
+#touch-pad #pad-fire {
+  right:calc(var(--edge) + var(--g)*1.02); bottom:calc(var(--edge) + var(--g)*1.02);
+  width:calc(var(--u)*1.43); height:calc(var(--u)*1.43); border-color:#ffa5bf;
+  background:#7b133f91; box-shadow:0 2px 8px #0006,inset 0 0 0 4px #ff548449; font-size:calc(var(--u)*.214);
+}
+#pad-aim { right:var(--edge); bottom:calc(var(--edge) + var(--g)*2.13) }
+#pad-jump { right:var(--edge); bottom:calc(var(--edge) + var(--g)) }
+#pad-slide { right:var(--edge); bottom:var(--edge) }
+#pad-reload { right:calc(var(--edge) + var(--g)*1.09); bottom:var(--edge) }
+#pad-swap { right:calc(var(--edge) + var(--g)*2.18); bottom:var(--edge) }
+#pad-dash { right:calc(var(--edge) + var(--g)*1.1); bottom:calc(var(--edge) + var(--g)*2.38) }
+#pad-screen { top:var(--edge); left:var(--edge) }
+#pad-screen span,#pad-pause span { display:none }
+#pad-pause { top:var(--edge); left:50%; translate:-50% 0 }
+#touch-pad #pad-pause { width:max(44px,calc(var(--u)*.88)); height:max(44px,calc(var(--u)*.88)); border-radius:13px }
+#pad-pause svg { stroke-width:4!important }
+#touch-pad[data-mode="lift"] #pad-swap { right:calc(var(--edge) + var(--g)); font-size:calc(var(--u)*.16) }
+#touch-pad button.pill {
+  padding:0 1.25em; height:clamp(40px,11vh,58px); font-size:clamp(11px,2.8vh,15px);
+  background:#07101edf; border-color:#6dfff7aa; border-radius:8px; color:var(--cyan);
+}
+#pad-skip { right:var(--edge); bottom:calc(var(--edge) + 5vh) }
+#pad-model { top:var(--edge); left:calc(50% + var(--u)*.68) }
+#touch-pad[data-mode="viewer"] #pad-model { top:auto; left:var(--edge); bottom:var(--edge) }
+#pad-next { right:var(--edge); bottom:var(--edge) }
+#pad-auto { left:50%; bottom:var(--edge); transform:translateX(-50%) }
+#pad-flex,#pad-up { right:var(--edge); top:var(--edge) }
+#pad-down { right:var(--edge); top:calc(var(--edge) + max(48px,13vh)) }
+#touch-pad button.waiting { opacity:.5 }
+#touch-pad button.held,#touch-pad button[aria-pressed="true"] {
+  color:#071020; background:#68fff0df; border-color:var(--cyan); box-shadow:0 0 15px #66fff077;
+}
+#touch-pad #pad-fire.held { color:white; background:#e72062cd; box-shadow:0 0 17px #ff548480 }
+#touch-pad:is([data-mode="play"],[data-mode="range"],[data-mode="lift"]) #move-stick {
+  display:grid; place-items:center; left:15%; top:69%; transform:translate(-50%,-50%);
+  width:calc(2.26 * var(--u)); aspect-ratio:1; background:#03102459; border:2px solid #d4fbff80;
+  border-radius:50%; pointer-events:none; box-shadow:0 2px 10px #0005,inset 0 0 0 5px #75d7ff12;
+}
+#move-stick:before {
+  content:""; position:absolute; width:9%; height:9%; border:solid white; border-width:2px 2px 0 0;
+  top:10%; transform:rotate(-45deg); opacity:.8;
+}
+#move-stick i { width:43%; aspect-ratio:1; border:2px solid #c9f9ffbf; border-radius:50%; background:#8eb2cf77 }
+#move-stick.held i { background:#56ffdf80; border-color:var(--cyan) }
+#touch-pad[data-mode="ready"] #touch-tip {
+  display:flex; justify-content:space-between; left:11%; right:12%; bottom:18%;
+  text-transform:uppercase; letter-spacing:.1em; font:700 12px/1.5 monospace; color:var(--cyan);
+}
+#touch-tip span { padding:8px 13px; background:#080b14c9; border-bottom:2px solid var(--pink) }
+@media (max-height:300px) {
+  #touch-pad { --u:40px; --edge:7px }
+  .mobile #loading main { font-size:12px }
+  .mobile #note { font-size:12px }
+}

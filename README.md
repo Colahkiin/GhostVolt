@@ -1,10 +1,17 @@
-# Ghost Volt · Afterlight · 0.5.6 Alpha
+# Ghost Volt · Afterlight · 0.5.7 Alpha
 
-[Watch the gameplay trailer, meet the enemies and browse screenshots](https://colahkiin.github.io/GhostVolt/trailer/) or [play Ghost Volt](https://colahkiin.github.io/GhostVolt/) in a desktop browser with WebGL 2, a keyboard and a mouse.
+[Watch the gameplay trailer, meet the enemies and browse screenshots](https://colahkiin.github.io/GhostVolt/trailer/) or [play Ghost Volt](https://colahkiin.github.io/GhostVolt/) in a WebGL 2 browser on desktop or mobile.
 
 Seoul, 2091. Enter Solvane Plaza through the parking garage and fight your way up to the roof. Clear each floor, pick one of three perks and walk to the lift. Your checkpoint is saved in your current browser profile.
 
-## [What’s new in 0.5.6](https://colahkiin.github.io/GhostVolt/trailer/#afterlight)
+## [What’s new in 0.5.7](https://colahkiin.github.io/GhostVolt/trailer/#afterlight)
+
+**Mobile touch controls** appear automatically on phones and tablets. Hold your device in landscape. If the browser cannot lock the screen, rotate it manually. Switching to portrait pauses the action.
+
+- Drag the left stick to move. Swipe on the right to look. Hold **Fire** and drag to track. Tap **Aim** to toggle focus.
+- Tap **Jump**, **Dash**, **Slide**, **Reload** or **Swap**. Slide while moving. Between floors, tap **Sidearm** to switch your secondary.
+- Use the pause icon to open Settings and adjust touch sensitivity. Tap **Skip** during a movie and tap a perk after a fight.
+- In the range, tap **Models** to inspect the collection. Drag to rotate, pinch to zoom, and tap **Next** to cycle.
 
 Rippers leap over barriers and Drive Runners climb walls. Security units now plan routes around furniture and columns. Try **Charging Bays** for the Ripper pounce or **Open Office** for the wall ride.
 
@@ -21,7 +28,7 @@ Try **Settings → Reflections → High** for extra lighting and shadow detail. 
 - **Shooting Range** offers practice and a model viewer. Press **H** to see the pilot.
 - **Cinema** replays the opening and ending. *Afterglow* contains spoilers.
 
-| Action | Control |
+| Desktop action | Control |
 | --- | --- |
 | Start run | Enter or click New Run |
 | Move and look | WASD and mouse |
@@ -33,6 +40,6 @@ Try **Settings → Reflections → High** for extra lighting and shadow detail. 
 | Skip a film | Space |
 | Pause, release the pointer or resume | P or Escape |
 
-If your browser asks to capture your mouse, allow it for the game. Click Resume to recapture the pointer. The Fullscreen button is on the main menu.
+On desktop, if your browser asks to capture your mouse, allow it for the game. Click Resume to recapture the pointer. The fullscreen control appears in the main menu when supported.
 
 This repository contains the Unity Web player for GitHub Pages. [Art and sound credits](Asset-Credits.md) · [Font licenses](Font-Licenses.txt)
