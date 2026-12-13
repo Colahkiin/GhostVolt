@@ -8,6 +8,47 @@ const theme = $('audio');
 const viewer = $('#lightbox');
 const shots = [...document.querySelectorAll('.gallery a')];
 
+const compare = $('.comparison');
+const split = compare.querySelector('input');
+const scenes = document.querySelectorAll('.scenes button');
+const caption = $('#scene-caption');
+function reveal() {
+  const pct = split.valueAsNumber;
+  compare.style.setProperty('--split', pct + '%');
+  compare.querySelector('.old').style.opacity = pct < 3 + 8500 / compare.clientWidth ? 0 : 1;
+  compare.querySelector('.new').style.opacity = pct > 97 - 8500 / compare.clientWidth ? 0 : 1;
+  split.setAttribute('aria-valuetext', pct + '% previous build, ' + (100 - pct) + '% current build');
+}
+split.addEventListener('input', reveal);
+window.addEventListener('resize', reveal);
+reveal();
+
+// Keep the two captures in sync, even if visitors change scenes mid-download.
+let requestedScene;
+scenes.forEach(button => button.addEventListener('click', async () => {
+  requestedScene = button;
+  const scene = button.dataset;
+  const pair = ['050','051'].map(version => {
+    const frame = new Image();
+    frame.src = scene.scene + '-' + version + '.webp';
+    return frame;
+  });
+  compare.setAttribute('aria-busy', 'true');
+  try {
+    await Promise.all(pair.map(frame => frame.decode()));
+    if (requestedScene !== button) return;
+    compare.querySelector('.before').src = pair[0].src;
+    compare.querySelector('.after').src = pair[1].src;
+    compare.querySelector('.after').alt = scene.alt;
+    caption.textContent = scene.copy;
+    scenes.forEach(b => b.setAttribute('aria-pressed', b === button));
+  } catch {
+    if (requestedScene === button) caption.textContent = 'Couldn’t load this view. Select the scene to retry.';
+  } finally {
+    if (requestedScene === button) compare.removeAttribute('aria-busy');
+  }
+}));
+
 function setMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
@@ -75,7 +116,7 @@ const trailer = {
 };
 const security = {
   title: 'Meet the enemies', time: 'Security / 00:22',
-  poster: 'charging.webp?v=050', captions: 'security.vtt?v=050', file: 'GhostVolt-Meet-the-Enemies.mp4'
+  poster: 'charging.webp?v=051', captions: 'security.vtt?v=051', file: 'GhostVolt-Meet-the-Enemies.mp4'
 };
 function selectFilm(link) {
   if (source.src === link.href) return;

@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080b14">
   <title>Ghost Volt — Afterlight | Gameplay Trailer &amp; Playable Demo</title>
-  <meta name="description" content="Seoul, 2091. Fight your way up 21 floors of Solvane Plaza in Ghost Volt, a cyberpunk FPS roguelite. Watch the Afterlight trailer, meet the enemies and play the 0.5.0 alpha in your browser.">
+  <meta name="description" content="Fight your way up 21 floors of Solvane Plaza in Ghost Volt, a cyberpunk FPS roguelite. Watch the trailer, compare the new lighting and play Alpha 0.5.1 in your browser.">
   <link rel="canonical" href="https://colahkiin.github.io/GhostVolt/trailer/">
-  <meta property="og:title" content="Ghost Volt — Afterlight Gameplay Trailer">
-  <meta property="og:description" content="21 floors. One life. Watch the trailer and play the cyberpunk FPS roguelite in your browser.">
+  <meta property="og:title" content="Ghost Volt — Afterlight 0.5.1">
+  <meta property="og:description" content="Seoul, 2091. See Solvane Plaza in a new light. Watch the gameplay trailer and play the updated browser demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://colahkiin.github.io/GhostVolt/trailer/">
-  <meta property="og:image" content="https://colahkiin.github.io/GhostVolt/trailer/cover.jpg?v=050">
+  <meta property="og:image" content="https://colahkiin.github.io/GhostVolt/trailer/cover.jpg?v=051">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="Ghost Volt title art with the pilot outside Solvane Plaza at night.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../volt.png">
   <link rel="preload" href="VoltMono.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=050">
-  <script src="site.js?v=050" defer></script>
+  <link rel="stylesheet" href="site.css?v=051">
+  <script src="site.js?v=051" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -42,7 +42,8 @@
       <span>Skyline <b>Signal</b></span>
     </a>
     <nav id="nav" aria-label="Main">
-      <a href="ghost-volt.mp4?v=050" data-watch>Trailer</a>
+      <a href="ghost-volt.mp4?v=051" data-watch>Trailer</a>
+      <a href="#afterlight">What’s new</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#about">About</a>
     </nav>
@@ -58,19 +59,19 @@
       <div class="hero-content">
         <h1><img src="ghost-volt.svg" alt="Ghost Volt" width="1010" height="504"></h1>
         <p class="genre"><span class="slashes" aria-hidden="true"></span>Cyberpunk FPS Roguelite</p>
-        <a class="watch" data-watch href="ghost-volt.mp4?v=050" aria-label="Watch the Afterlight gameplay trailer, 45 seconds">
+        <a class="watch" data-watch href="ghost-volt.mp4?v=051" aria-label="Watch the Afterlight gameplay trailer, 45 seconds">
           <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="currentColor" d="M2 0 20 11 2 22Z"/></svg>
           Watch trailer <span>00:45</span>
         </a>
       </div>
       <div class="hero-base">
-        <div class="location">
+        <a class="location" href="#afterlight" aria-label="What’s new in Afterlight 0.5.1 Alpha">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <circle cx="12" cy="12" r="8"/><path d="M0 12H7M17 12H24M12 0V7M12 17V24"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>
           </svg>
-          <span>Afterlight</span><i></i><span>0.5.0 Alpha</span>
-        </div>
-        <a class="scroll" href="#screenshots" aria-label="Scroll to screenshots">
+          <span>Afterlight</span><i></i><span>0.5.1 Alpha</span>
+        </a>
+        <a class="scroll" href="#afterlight" aria-label="Scroll to what’s new">
           <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="m2 2 10 7 10-7" opacity=".5"/><path d="m2 10 10 7 10-7"/>
           </svg>
@@ -82,49 +83,75 @@
         <audio preload="none" loop src="rain-index.m4a"></audio>
       </div>
     </section>
+    <section id="afterlight" aria-labelledby="update-title">
+      <div class="edition">
+        <p class="genre"><span class="slashes" aria-hidden="true"></span>Afterlight &nbsp;/&nbsp; Alpha 0.5.1</p>
+        <h2 id="update-title">What’s new</h2>
+        <div class="scenes" role="group" aria-label="Choose a scene to compare">
+          <button type="button" aria-pressed="true" data-scene="pilot" data-alt="The pilot in profile beneath the neon lights of the garage." data-copy="Light catches the loose strands of the pilot’s ponytail. Warmer skin tones and softer shadows bring out her expression."><span>01</span>The pilot<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-pressed="false" data-scene="lobby" data-alt="The chandelier, cherry trees and illuminated balconies of the grand lobby." data-copy="Look up from the fountain. A mountain panorama now wraps around the mezzanine, lit by the warm glow of the chandelier."><span>02</span>Grand lobby<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-pressed="false" data-scene="lounge" data-alt="The lift set into a wood-paneled lounge wall beneath gold lights." data-copy="Amber light spills across the wood paneling. The green glow above the lift picks out the edges of the doors."><span>03</span>Private lounge<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-pressed="false" data-scene="barracks" data-alt="A red security console beneath ceiling vents in the PMC barracks." data-copy="Radar sweeps across the security consoles. Red light from the displays reaches the walls and the new ventilation ducts overhead."><span>04</span>PMC barracks<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <figure>
+        <div class="comparison">
+          <img class="after" src="pilot-051.webp" alt="The pilot in profile beneath the neon lights of the garage." width="1600" height="900" loading="lazy">
+          <img class="before" src="pilot-050.webp" alt="" width="1600" height="900" loading="lazy">
+          <span class="version old" aria-hidden="true">0.5.0</span>
+          <span class="version new" aria-hidden="true">0.5.1</span>
+          <span class="divider" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 14-6 6 6 6m10-12 6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="36" aria-label="Compare the previous and current builds" aria-describedby="compare-help">
+        </div>
+        <figcaption>
+          <p id="scene-caption" aria-live="polite">Light catches the loose strands of the pilot’s ponytail. Warmer skin tones and softer shadows bring out her expression.</p>
+          <span id="compare-help">Drag to compare</span>
+        </figcaption>
+      </figure>
+    </section>
     <section id="screenshots" aria-labelledby="screens-title">
       <div class="gallery-head">
         <h2 id="screens-title"><span class="slashes" aria-hidden="true"></span>Screenshots</h2>
-        <a class="reel" href="security.mp4?v=050" data-watch="security" aria-label="Watch Meet the enemies, 22 seconds">
+        <a class="reel" href="security.mp4?v=051" data-watch="security" aria-label="Watch Meet the enemies, 22 seconds">
           <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="currentColor" d="M2 0 20 11 2 22Z"/></svg>
           Meet the enemies <span>00:22</span>
         </a>
       </div>
       <div class="gallery">
-        <a href="parking.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="parking-sm.webp?v=050" alt="Two red-eyed drones close in between parked cars under purple strip lights.">
+        <a href="parking.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="parking-sm.webp?v=051" alt="A red-eyed security drone hovers above a car under purple strip lights.">
           <span><b>P4</b>Resident parking</span>
         </a>
-        <a href="charging.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="charging-sm.webp?v=050" alt="A spider drone crouches beside two parked cars under the charging station.">
+        <a href="charging.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="charging-sm.webp?v=051" alt="A spider drone crouches beside two parked cars under the charging station.">
           <span><b>P3</b>Charging bays</span>
         </a>
-        <a href="storage.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="storage-sm.webp?v=050" alt="An orange freight loader carries a crate down a refrigerated aisle.">
+        <a href="storage.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="storage-sm.webp?v=051" alt="An orange freight loader carries a crate down a refrigerated aisle.">
           <span><b>02F</b>Cold storage</span>
         </a>
-        <a href="lobby.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="lobby-sm.webp?v=050" alt="Pink trees flank a blue holographic fountain in the lobby of Solvane Plaza.">
+        <a href="lobby.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="lobby-sm.webp?v=051" alt="Pink trees flank a blue holographic fountain in the lobby of Solvane Plaza.">
           <span><b>04F</b>Grand lobby</span>
         </a>
-        <a href="retail.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="retail-sm.webp?v=050" alt="A mechanical spider scuttles across the arcade between illuminated storefronts.">
+        <a href="retail.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="retail-sm.webp?v=051" alt="A mechanical spider scuttles across the arcade between illuminated storefronts.">
           <span><b>05F</b>Retail gallery</span>
         </a>
-        <a href="trading.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="trading-sm.webp?v=050" alt="A blue beam crosses the trading floor between rows of market displays.">
+        <a href="trading.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="trading-sm.webp?v=051" alt="An exchange of fire between the desks beneath a pink stock ticker.">
           <span><b>09F</b>Trading floor</span>
         </a>
-        <a href="suite.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="suite-sm.webp?v=050" alt="A security drone patrols a high-rise lounge beneath a chandelier.">
+        <a href="suite.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="suite-sm.webp?v=051" alt="A security drone patrols a high-rise lounge beneath a chandelier.">
           <span><b>11F</b>Private lounge</span>
         </a>
-        <a href="command.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="command-sm.webp?v=050" alt="Green radar screens and a red Archon uplink fill the command center.">
+        <a href="command.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="command-sm.webp?v=051" alt="The pilot faces security forces among banks of radar screens in the command center.">
           <span><b>15F</b>Command center</span>
         </a>
-        <a href="roof.webp?v=050">
-          <img loading="lazy" width="800" height="450" src="roof-sm.webp?v=050" alt="The Archon fires across the rooftop helipad against the neon skyline of Seoul.">
+        <a href="roof.webp?v=051">
+          <img loading="lazy" width="800" height="450" src="roof-sm.webp?v=051" alt="The Archon fires across the rooftop helipad against the neon skyline of Seoul.">
           <span><b>RF</b>Helipad</span>
         </a>
       </div>
@@ -132,12 +159,13 @@
     <section id="about" aria-labelledby="about-title">
       <img src="skyline.webp" alt="The pilot overlooking Seoul at sunset." loading="lazy" width="941" height="1672">
       <div class="brief">
-        <p class="genre"><span class="slashes" aria-hidden="true"></span>Afterlight &nbsp; / &nbsp; 0.5.0 Alpha</p>
+        <p class="genre"><span class="slashes" aria-hidden="true"></span>Afterlight &nbsp; / &nbsp; 0.5.1 Alpha</p>
         <h2 id="about-title">21 floors.<br><em>One life.</em></h2>
         <p>Seoul, 2091. You’ve just parked five levels below Solvane Plaza. The Archon is waiting on the roof.</p>
         <p>Dash past security drones, dodge charging freight robots and fight through the private army upstairs. Each time you clear a floor, pick one of three perks before you take the lift.</p>
         <a href="../" class="demo">Play demo <svg aria-hidden="true"><use href="#upRight"/></svg></a>
         <small>Desktop browser with WebGL 2, keyboard and mouse</small>
+        <p class="settings">To match the trailer lighting, set Reflections to High in Settings.</p>
       </div>
     </section>
   </main>
@@ -150,13 +178,13 @@
       <h2 id="cinema-title">Afterlight trailer</h2>
       <button type="button" class="close" aria-label="Close video"><svg aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
-    <video controls playsinline preload="none" width="1920" height="1080" poster="pilot.webp?v=050" aria-label="Ghost Volt Afterlight trailer">
-      <source src="ghost-volt.mp4?v=050" type="video/mp4">
-      <track label="English" kind="captions" srclang="en" src="captions.vtt?v=050">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="pilot.webp?v=051" aria-label="Ghost Volt Afterlight trailer">
+      <source src="ghost-volt.mp4?v=051" type="video/mp4">
+      <track label="English" kind="captions" srclang="en" src="captions.vtt?v=051">
     </video>
     <div class="bar bottom">
       <span>Afterlight / 00:45</span>
-      <a href="ghost-volt.mp4?v=050" download="GhostVolt-Afterlight-Trailer.mp4">Download MP4</a>
+      <a href="ghost-volt.mp4?v=051" download="GhostVolt-Afterlight-Trailer.mp4">Download MP4</a>
     </div>
   </dialog>
   <dialog id="lightbox" aria-label="Screenshot viewer">
